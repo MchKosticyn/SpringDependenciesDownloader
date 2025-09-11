@@ -17,16 +17,10 @@ val jpaDepsToCopy by configurations.creating
 
 val validationDepsToCopy by configurations.creating
 
-val kek by configurations.creating
-
 dependencies {
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
     starterTestToCopy("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.springframework.security:spring-security-test")
     securityTestToCopy("org.springframework.security:spring-security-test")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
     jpaDepsToCopy("org.springframework.boot:spring-boot-starter-data-jpa")
-    testImplementation("org.springframework.boot:spring-boot-starter-validation")
     validationDepsToCopy("org.springframework.boot:spring-boot-starter-validation")
 }
 

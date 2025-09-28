@@ -1,7 +1,7 @@
 plugins {
     java
     id("java")
-    id("org.springframework.boot") version "3.2.0"
+    id("org.springframework.boot") version "3.5.5"
     id("io.spring.dependency-management") version "1.1.7"
 }
 
@@ -17,11 +17,19 @@ val jpaDepsToCopy by configurations.creating
 
 val validationDepsToCopy by configurations.creating
 
+val testcontainersDepsToCopy by configurations.creating
+
 dependencies {
     starterTestToCopy("org.springframework.boot:spring-boot-starter-test")
     securityTestToCopy("org.springframework.security:spring-security-test")
     jpaDepsToCopy("org.springframework.boot:spring-boot-starter-data-jpa")
     validationDepsToCopy("org.springframework.boot:spring-boot-starter-validation")
+    testcontainersDepsToCopy("org.springframework.boot:spring-boot-testcontainers")
+    testcontainersDepsToCopy("org.testcontainers:testcontainers")
+    testcontainersDepsToCopy("org.testcontainers:postgresql")
+    testcontainersDepsToCopy("org.testcontainers:junit-jupiter")
+    testcontainersDepsToCopy("org.testcontainers:clickhouse")
+
 }
 
 fun createOrClearDir(path: String) {
@@ -61,9 +69,17 @@ val downloadValidationDeps = tasks.register<Copy>("downloadValidationDeps") {
     into(path)
 }
 
+val downloadTestcontainersDeps = tasks.register<Copy>("downloadTestcontainersDeps") {
+    from(testcontainersDepsToCopy)
+    val path = "lib/testcontainers-deps"
+    createOrClearDir(path)
+    into(path)
+}
+
 tasks.register<Copy>("download") {
     dependsOn(downloadStarterTest)
     dependsOn(downloadSecurityTest)
     dependsOn(downloadJpa)
     dependsOn(downloadValidationDeps)
+    dependsOn(downloadTestcontainersDeps)
 }

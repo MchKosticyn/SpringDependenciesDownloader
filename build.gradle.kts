@@ -19,6 +19,8 @@ val validationDepsToCopy by configurations.creating
 
 val testcontainersDepsToCopy by configurations.creating
 
+val kafkaDepsToCopy by configurations.creating
+
 dependencies {
     starterTestToCopy("org.springframework.boot:spring-boot-starter-test")
     securityTestToCopy("org.springframework.security:spring-security-test")
@@ -29,7 +31,7 @@ dependencies {
     testcontainersDepsToCopy("org.testcontainers:postgresql")
     testcontainersDepsToCopy("org.testcontainers:junit-jupiter")
     testcontainersDepsToCopy("org.testcontainers:clickhouse")
-
+    kafkaDepsToCopy("org.springframework.kafka:spring-kafka-test")
 }
 
 fun createOrClearDir(path: String) {
@@ -76,10 +78,18 @@ val downloadTestcontainersDeps = tasks.register<Copy>("downloadTestcontainersDep
     into(path)
 }
 
+val downloadKafkaDeps = tasks.register<Copy>("downloadKafkaDeps") {
+    from(kafkaDepsToCopy)
+    val path = "lib/kafka-deps"
+    createOrClearDir(path)
+    into(path)
+}
+
 tasks.register<Copy>("download") {
     dependsOn(downloadStarterTest)
     dependsOn(downloadSecurityTest)
     dependsOn(downloadJpa)
     dependsOn(downloadValidationDeps)
     dependsOn(downloadTestcontainersDeps)
+    dependsOn(downloadKafkaDeps)
 }
